@@ -1,6 +1,20 @@
-import { WARNING_LABELS } from "../constants";
-
+import { getFeedback } from "../hooks/getFeedback";
+import { useState } from "react";
 export default function SetSummary({ info, onReturn }) {
+  const [feedback, setFeedback] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleFeedback() {
+    setLoading(true);
+    setFeedback("");
+    try {
+      setFeedback(await getFeedback(info));
+    } catch (err) {
+      setFeedback("Couldn't get feedback right now, try again in a moment.");
+    } finally {
+      setLoading(false);
+    }
+  }
   return (
     <div className="popup">
       <div className="popuptext">
@@ -21,9 +35,9 @@ export default function SetSummary({ info, onReturn }) {
                 {entries.length === 0 ? (
                   <div className="clean">Clean form</div>
                 ) : (
-                  entries.map(([key, count]) => (
-                    <div className="warnrow" key={key}>
-                      <span>{WARNING_LABELS[key] ?? key}</span>
+                  entries.map(([message, count]) => (
+                    <div className="warnrow" key={message}>
+                      <span>{message}</span>
                       <span>x{count}</span>
                     </div>
                   ))
@@ -32,8 +46,11 @@ export default function SetSummary({ info, onReturn }) {
             );
           })}
         </div>
-
         <button onClick={onReturn}>Return</button>
+        <button onClick={handleFeedback} disabled={loading}>
+          {loading ? "Getting feedback..." : "Get AI summary"}
+        </button>
+        {feedback && <p className="feedback">{feedback}</p>}
       </div>
     </div>
   );

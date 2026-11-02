@@ -1,16 +1,15 @@
 export const LANDMARK_NAMES = [
-  "nose", "left eye inner", "left eye", "left eye outer",
-  "right eye inner", "right eye", "right eye outer",
-  "left ear", "right ear", "mouth left", "mouth right",
-  "left shoulder", "right shoulder", "left elbow", "right elbow",
-  "left wrist", "right wrist", "left pinky", "right pinky",
-  "left index", "right index", "left thumb", "right thumb",
-  "left hip", "right hip", "left knee", "right knee",
-  "left ankle", "right ankle", "left heel", "right heel",
-  "left foot index", "right foot index",
+  "nose", "leftEyeInner", "leftEye", "leftEyeOuter",
+  "rightEyeInner", "rightEye", "rightEyeOuter",
+  "leftEar", "rightEar", "mouthLeft", "mouthRight",
+  "leftShoulder", "rightShoulder", "leftElbow", "rightElbow",
+  "leftWrist", "rightWrist", "leftPinky", "rightPinky",
+  "leftIndex", "rightIndex", "leftThumb", "rightThumb",
+  "leftHip", "rightHip", "leftKnee", "rightKnee",
+  "leftAnkle", "rightAnkle", "leftHeel", "rightHeel",
+  "leftFootIndex", "rightFootIndex",
 ];
 
-export const WARNING_LABELS = {
-  overCurled: "Curled too high",
-  straightened : "Arm lowered too much",
-};
+export const LM = Object.fromEntries(
+  LANDMARK_NAMES.map((name, i) => [name, i])
+);

@@ -3,6 +3,8 @@
   --surface: #ffffff;
   --navy: #1e3a8a;
   --accent: #3b82f6;
+  --accent-hover: #1d4ed8;
+  --danger: #dc2626;
   --text: #0f1f4d;
   --muted: #4b5f8a;
 }
@@ -18,34 +20,9 @@ body {
   align-items: center;
 }
 
-/* shared button look */
-.menu button,
-.controls button,
-.popuptext button {
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  cursor: pointer;
-  background: var(--navy);
-  color: #ffffff;
-  border: 3px solid var(--accent);
-}
-
-.menu button:hover:not(:disabled),
-.controls button:hover,
-.popuptext button:hover {
-  background: #1d4ed8;
-}
-
-.menu button:disabled {
-  background: #c7d6f0;
-  color: #8a9bc0;
-  border-color: #c7d6f0;
-  cursor: not-allowed;
-}
-
-/* menu page */
-.menu {
+/* shared card look (menu and home pages) */
+.menu,
+.home {
   width: 100%;
   max-width: 360px;
   padding: 24px;
@@ -57,6 +34,39 @@ body {
   gap: 16px;
 }
 
+/* shared button look */
+.menu button,
+.home button,
+.controls button,
+.popuptext button,
+.webcampage > button,
+.settingspage > button {
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background: var(--navy);
+  color: #ffffff;
+  border: 3px solid var(--accent);
+}
+
+.menu button:hover:not(:disabled),
+.home button:hover,
+.controls button:hover,
+.popuptext button:hover,
+.webcampage > button:hover,
+.settingspage > button:hover {
+  background: var(--accent-hover);
+}
+
+.menu button:disabled {
+  background: #c7d6f0;
+  color: #8a9bc0;
+  border-color: #c7d6f0;
+  cursor: not-allowed;
+}
+
+/* menu page (also used by the settings page) */
 .menu label {
   display: flex;
   flex-direction: column;
@@ -81,6 +91,14 @@ body {
   border-color: var(--navy);
 }
 
+/* home page */
+.home h1 {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 1.6rem;
+  color: var(--navy);
+}
+
 /* webcam page */
 .webcampage {
   width: fit-content;
@@ -91,12 +109,23 @@ body {
   gap: 12px;
 }
 
-.videowrap {
+.webcamVideo {
   position: relative;
-  background: #000;
-  border: 3px solid var(--accent);
-  border-radius: 12px;
-  overflow: hidden;
+  display: inline-block;
+}
+
+.webcamVideo video {
+  display: block;
+  width: 100%;
+}
+
+.webcamVideo canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .stats {
@@ -126,7 +155,7 @@ body {
   min-height: 1.5em;
   text-align: center;
   font-weight: 600;
-  color: #dc2626;
+  color: var(--danger);
 }
 
 .controls {
@@ -134,13 +163,14 @@ body {
   gap: 8px;
 }
 
+/* must stay after the shared button look so these overrides win */
 .controls button {
   flex: 1;
   padding: 10px;
   font-size: 0.9rem;
 }
 
-/* popup */
+/* popup (set summary) */
 .popup {
   position: fixed;
   top: 0;
@@ -165,9 +195,8 @@ body {
   overflow: auto;
 }
 
-.popuptext pre {
-  text-align: left;
-  margin: 0;
+.popuptext button {
+  margin-top: 4px;
 }
 
 .summary {
@@ -205,60 +234,5 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  color: #dc2626;
-}
-
-.popuptext button {
-  margin-top: 4px;
-}
-
-
-.home {
-  width: 100%;
-  max-width: 360px;
-  padding: 24px;
-  background: var(--surface);
-  border: 3px solid var(--accent);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.home h1 {
-  margin: 0 0 4px;
-  text-align: center;
-  font-size: 1.6rem;
-  color: var(--navy);
-}
-
-.menu button,
-.home button,
-.controls button,
-.popuptext button {
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  cursor: pointer;
-  background: var(--navy);
-  color: #ffffff;
-  border: 3px solid var(--accent);
-}
-
-.menu button:hover:not(:disabled),
-.home button:hover,
-.controls button:hover,
-.popuptext button:hover {
-  background: #1d4ed8;
-}
-
-.webcamVideo { position: relative; display: inline-block; }
-.webcamVideo video { display: block; width: 100%; }
-.webcamVideo canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  color: var(--danger);
 }

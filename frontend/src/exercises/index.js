@@ -1,7 +1,7 @@
 // workout/exercises/index.js
 
-import { curl } from "./curl";
+import { BicepCurl } from "./BicepCurl";
 
 export const exercises = {
-  Curl: curl,
+  "Bicep Curl": BicepCurl,
 };

@@ -57,11 +57,11 @@ export default function MenuPage({ updateConfig, goBack }) {
         </select>
       </label>
 
-      <button className="primary" onClick={handleStart} disabled={!canStart}>
+      <button onClick={handleStart} disabled={!canStart}>
         Start
       </button>
 
-      <button className="primary" onClick={() => goBack(null)}>
+      <button onClick={() => goBack(null)}>
         Go back to Main Page
       </button>
     </div>

@@ -4,39 +4,31 @@ import { config } from "../config";
 import { exercises } from "../exercises";
 import PoseTracker from "../components/poseTracker";
 
-// config section name to exercise registry name (global has no exercise)
-const SECTION_TO_EXERCISE = {
-  curl: "Curl",
-};
-
 export default function SettingsPage({ onBack }) {
-  const [section, setSection] = useState("curl");
+  const [section, setSection] = useState("Bicep Curl");
 
   // throwaway state for the test feed, never touches real session data
   const allowDrawRef = useRef(true);
   const [reps, setReps] = useState(0);
-  const [warning, setWarning] = useState(null);
+  const [warnings, setWarnings] = useState([]);
 
-  const exerciseName = SECTION_TO_EXERCISE[section];
-  const exercise = exercises[exerciseName];
+  const exercise = exercises[section];
 
   function handleRep() {
     setReps((r) => r + 1);
   }
 
-  function handleWarning(key) {
-    setWarning(key ? exercise.warnings[key] : null);
+  function handleWarning(keys) {
+    setWarnings(keys.map((k) => exercise.warnings[k].message));
   }
 
   function SectionEditor({ name }) {
     const [values, setValues] = useState({ ...config[name] });
 
-    function change(key, raw) {
-      if (raw === "") return;
-      const v = Number(raw);
-      config[name][key] = v;                           // the state machine reads this next frame
-      setValues((prev) => ({ ...prev, [key]: v }));    // the form rerenders
-    }
+  function change(key, raw) {
+    setValues((prev) => ({ ...prev, [key]: raw }));   // form shows exactly what was typed
+    if (raw !== "") config[name][key] = Number(raw);  // state machine only gets valid numbers
+  }
 
     const entries = Object.entries(values);
     if (entries.length === 0) return <p>No settings yet.</p>;
@@ -58,7 +50,7 @@ export default function SettingsPage({ onBack }) {
   }
 
   return (
-    <div className="settingspage">
+    <div>
       <button onClick={() => onBack(null)}>Back</button>
       <div className="menu">
         <select value={section} onChange={(e) => setSection(e.target.value)}>
@@ -79,7 +71,11 @@ export default function SettingsPage({ onBack }) {
             onWarning={handleWarning}
           />
           <p>Test reps: {reps}</p>
-          <p className="warning">{warning}</p>
+          <div className="warning">
+            {warnings.map((w) => (
+              <div key={w}>{w}</div>
+            ))}
+          </div>
         </>
       )}
     </div>

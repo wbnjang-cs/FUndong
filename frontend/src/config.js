@@ -1,7 +1,11 @@
+import { BicepCurl } from "./exercises/BicepCurl";
+
 export const config = {
-    global: {}
-    ,curl : {repUpper: 55
+    Global: {}
+    ,"Bicep Curl" : {repUpper: 55
             ,repLower:110
             ,warnUpper: 30
-            ,warnLower: 165}
+            ,warnLower: 165
+            ,warnDesync: 30
+            ,warnCoolDown: 1000}
 };
