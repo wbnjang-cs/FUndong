@@ -16,6 +16,7 @@ export default function WebcamVideo({ active, onFrame }) {
 
   useFrameLoop(() => {
     const video = videoRef.current;
+    if (!video || video.readyState < 2 || video.videoWidth === 0) return;
     if (video.currentTime === lastTime.current) return;
     lastTime.current = video.currentTime;
     onFrame?.(video, canvasRef.current);
