@@ -13,6 +13,7 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
   const [soundAllowed, setSoundAllowed] = useState(false);
   const [drawAllowed, setDrawAllowed] = useState(true);
   const [cameraOn, setCameraOn] = useState(true);
+  const [phaseChangeMessage, setPhaseChangeMessage] = useState(null)
   const prevWarnings = useRef([]);
   
 
@@ -32,12 +33,10 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
     playRep();
   }
 
-  function handleSetComplete({sets}) {
+  function handleSetComplete({ sets, setBreakdown }) {
     setSetsCompleted(sets)
-    exerciseInfo.current.sets.push({
-      reps: repsPerSet,
-      warnings: currentWarnings.current,
-    });
+    setBreakdown.warnings = currentWarnings.current
+    exerciseInfo.current.sets.push(setBreakdown);
     currentWarnings.current = {};
     playSet();
   }
@@ -75,6 +74,7 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
       setAmount,
       onRepComplete: handleRepComplete,
       onSetComplete: handleSetComplete,
+      onPhaseChange: setPhaseChangeMessage
     })
   );
 
@@ -118,6 +118,13 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
 
       {done && (<div> 
         <SetSummary info={exerciseInfo.current} onReturn={() => updateConfig(null)} />
+        </div>
+      )}
+
+      {phaseChangeMessage && (
+        <div>
+          <p> {phaseChangeMessage} </p>
+          <button onClick={() => setPhaseChangeMessage(null)}> Ok </button>
         </div>
       )}
     </div>

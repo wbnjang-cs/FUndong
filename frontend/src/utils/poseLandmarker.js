@@ -1,8 +1,10 @@
 import { PoseLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
+import { config } from "../config";
 
-const MODEL = "full"; // "lite" | "full" | "heavy"
+
 
 async function build(vision, delegate) {
+  const MODEL = config.Global.model; // "lite" | "full" | "heavy"
   return PoseLandmarker.createFromOptions(vision, {
     baseOptions: {
       modelAssetPath: `https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${MODEL}/float16/1/pose_landmarker_${MODEL}.task`,

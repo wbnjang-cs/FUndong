@@ -3,52 +3,71 @@ import { useRef, useState } from "react";
 import { config } from "../config";
 import { exercises } from "../exercises";
 import PoseTracker from "../components/poseTracker";
+import { globalPreviewExercise } from "../exercises";
 
 export default function SettingsPage({ onBack }) {
-  const [section, setSection] = useState("Bicep Curl");
+  const [section, setSection] = useState("Global");
 
   // throwaway state for the test feed, never touches real session data
   const allowDrawRef = useRef(true);
   const [reps, setReps] = useState(0);
   const [warnings, setWarnings] = useState([]);
-
-  const exercise = exercises[section];
+  const [restartNeeded, setRestartNeeded] = useState(false)
+  const exerciseObject = exercises[section] ?? globalPreviewExercise;
 
   function handleRep() {
     setReps((r) => r + 1);
   }
 
   function handleWarning(keys) {
-    setWarnings(keys.map((k) => exercise.warnings[k].message));
+    setWarnings(keys.map((k) => exerciseObject.warnings[k].message));
   }
 
   function SectionEditor({ name }) {
-    const [values, setValues] = useState({ ...config[name] });
+    const [settings, setSettings] = useState({ ...config[name] });
 
-  function change(key, raw) {
-    setValues((prev) => ({ ...prev, [key]: raw }));   // form shows exactly what was typed
-    if (raw !== "") config[name][key] = Number(raw);  // state machine only gets valid numbers
-  }
+    function change(key, raw) {
+      setSettings((prev) => ({ ...prev, [key]: raw }));
+      if (raw === "") return;
+      const specialInput = config[name].inputType?.[key];
+      config[name][key] = specialInput?.type === "select" ? raw : Number(raw);
+      if (specialInput?.restartNeeded) {
+        setRestartNeeded(true)
+      }
+      localStorage.setItem("settings", JSON.stringify(config))
+    }
 
-    const entries = Object.entries(values);
+    const entries = Object.entries(settings);
     if (entries.length === 0) return <p>No settings yet.</p>;
 
     return (
       <div>
-        {entries.map(([key, value]) => (
-          <label key={key} style={{ display: "block" }}>
-            {key}
-            <input
-              type="number"
-              value={value}
-              onChange={(e) => change(key, e.target.value)}
-            />
-          </label>
-        ))}
+        {entries.map(([key, value]) => {
+          if (key === "inputType") return null;
+          const specialInput = settings.inputType?.[key];
+
+          return (
+            <label key={key} style={{ display: "block" }}>
+              {key}
+              {specialInput?.type === "select" ? (
+                <select value={value} onChange={(e) => change(key, e.target.value)}>
+                  {specialInput.options.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="number"
+                  value={value}
+                  onChange={(e) => change(key, e.target.value)}
+                />
+              )}
+            </label>
+          );
+        })}
       </div>
     );
   }
-
   return (
     <div>
       <button onClick={() => onBack(null)}>Back</button>
@@ -59,13 +78,15 @@ export default function SettingsPage({ onBack }) {
           ))}
         </select>
 
+
+        {restartNeeded && <p>Please go back to Main Home Page for change to take effect</p>}
         <SectionEditor key={section} name={section} />
       </div>
-      {exercise && (
+      {exerciseObject && (
         <>
           <PoseTracker
             active={true}
-            exercise={exercise}
+            exercise={exerciseObject}
             allowDrawRef={allowDrawRef}
             onRep={handleRep}
             onWarning={handleWarning}

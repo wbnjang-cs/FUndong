@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from google import genai
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 import time
 import json
 
@@ -22,6 +22,8 @@ FEEDBACK_PROMPT = "You are a personal workout coach. You will recieve a json sum
     ", it is okay to make inferences but clearly state when you are doing so. Remember to check if they reached the target " \
     "set and reps. Also try to check for trends that show up as the exercise progesses, and keep feedback close to 4-5 sentences. "
 class SetInfo(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    setName: str
     reps: int
     warnings: dict[str, int]
 

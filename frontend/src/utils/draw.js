@@ -1,13 +1,22 @@
 // utils/draw.js
-
+import { config } from "../config";
 export function clearCanvas(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
 }
 
+function colorFor(v) {
+  const confidenceHigh = config.Global.confidenceHigh
+  const confidenceMid = config.Global.confidenceMid
+  if (v == null) return "gray";
+  if (v >= confidenceHigh) return "limegreen";
+  if (v >= confidenceMid) return "orange";
+  return "red";
+}
+
 export function drawPoints(ctx, landmarks, width, height, pointsToDraw) {
-  ctx.fillStyle = "red";
   landmarks.forEach((point, i) => {
     if (!pointsToDraw.has(i)) return;
+    ctx.fillStyle = colorFor(point.visibility);
     ctx.beginPath();
     ctx.arc(point.x * width, point.y * height, 4, 0, 2 * Math.PI);
     ctx.fill();

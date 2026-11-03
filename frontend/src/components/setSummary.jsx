@@ -14,6 +14,8 @@ export default function SetSummary({ info, onReturn }) {
     } finally {
       setLoading(false);
     }
+
+    console.log(info)
   }
   return (
     <div className="popup">
@@ -29,7 +31,7 @@ export default function SetSummary({ info, onReturn }) {
             return (
               <div className="setcard" key={i}>
                 <div className="settitle">
-                  <span>Set {i + 1}</span>
+                  <span>{set.setName}</span>
                   <span>{set.reps} reps</span>
                 </div>
                 {entries.length === 0 ? (

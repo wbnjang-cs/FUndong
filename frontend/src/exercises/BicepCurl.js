@@ -13,7 +13,7 @@ export const BicepCurl = {
     straightened: { message: "Don't straighten your arm fully", tally: true },
     desynced:     { message: "One arm is going up too fast", tally: false },
   },
-  createTracker({ repsPerSet, setAmount, onRepComplete, onSetComplete}) {
+  createTracker({ repsPerSet, setAmount, onRepComplete, onSetComplete, onPhaseChange}) {
     let reps = 0;
     let sets = 0;
 
@@ -24,10 +24,14 @@ export const BicepCurl = {
         reps++;
         if (reps >= repsPerSet) {
           sets++;
+          const setBreakdown = {
+            setName: `Set ${sets}`,
+            reps : reps
+          }
           reps = 0;
-          onSetComplete?.({sets});
+          onSetComplete?.({ sets, setBreakdown });
         }
-        onRepComplete?.({ reps, sets});
+        onRepComplete?.({reps, sets});
       },
     };
   },
