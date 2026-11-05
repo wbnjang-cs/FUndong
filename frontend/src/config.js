@@ -14,11 +14,17 @@ export const config = {
             ,warnDesync: 30
             ,warnCoolDown: 1000
             ,}
-    ,"Single Arm Curl" : {repUpper: 55
-            ,repLower:110
-            ,warnUpper: 30
-            ,warnLower: 165
-            ,warnCoolDown: 1000}
+    ,"Single Arm Curl" : {
+        repUpper: 55
+        ,repLower:110
+        ,warnUpper: 30
+        ,warnLower: 165
+        ,warnCoolDown: 1000},
+      "Squat" : {
+        squatAngle : 75,
+        riseAngle : 130,
+        startAngle : 110
+      }
 };
 
 export const defaultConfig = structuredClone(config);

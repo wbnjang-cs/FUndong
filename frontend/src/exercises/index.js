@@ -2,10 +2,12 @@
 
 import { BicepCurl } from "./BicepCurl";
 import { SingleArmCurl } from "./SingleCurl";
+import { Squat } from "./Squat";
 
 export const exercises = {
   "Bicep Curl": BicepCurl,
-  "Single Arm Curl": SingleArmCurl
+  "Single Arm Curl": SingleArmCurl,
+  "Squat" : Squat
 };
 
 import { LM } from "../constants";

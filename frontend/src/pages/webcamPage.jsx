@@ -14,7 +14,7 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
   const [drawAllowed, setDrawAllowed] = useState(true);
   const [cameraOn, setCameraOn] = useState(true);
   const [phaseChangeMessage, setPhaseChangeMessage] = useState(null)
-  const prevWarnings = useRef([]);
+  const activeKeys = useRef([]);
   
 
   const exerciseInfo = useRef({
@@ -42,8 +42,8 @@ export default function ExercisePage({ repsPerSet, setAmount, exerciseName, upda
   }
 
   function handleWarning(keys) {
-    const newKeys = keys.filter((k) => !prevWarnings.current.includes(k));
-    prevWarnings.current = keys;
+    const newKeys = keys.filter((k) => !activeKeys.current.includes(k));
+    activeKeys.current = keys;
 
     setWarnings(keys.map((k) => exerciseObject.warnings[k].message));
 

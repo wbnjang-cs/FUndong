@@ -42,12 +42,12 @@ export const BicepCurl = {
     const activeWarnings = new Set();
     const lastTriggered = {};
 
-    function setWarning(key, on) {
-      if (on === activeWarnings.has(key)) return;   // nothing changed, stay quiet
-      if (on) {
-        const now = performance.now();
-        if (now - (lastTriggered[key] ?? -Infinity) < s.warnCoolDown) return;
-        lastTriggered[key] = now;
+    function setWarning(key, warningTriggered) {
+      if (warningTriggered === activeWarnings.has(key)) return;   // nothing changed, stay quiet
+      if (warningTriggered) {
+        const triggerTime = performance.now();
+        if (triggerTime - (lastTriggered[key] ?? -Infinity) < s.warnCoolDown) return;
+        lastTriggered[key] = triggerTime;
         activeWarnings.add(key);
       }
       else activeWarnings.delete(key);
