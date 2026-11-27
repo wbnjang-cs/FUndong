@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from google import genai
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
@@ -35,34 +35,13 @@ class ExerciseInfo(BaseModel):
 
 @app.post("/feedback")
 def getFeedback(exerciseInfo: ExerciseInfo):
-#     print("calling AI")
-#     model = client.interactions.create(
-#     model="gemini-3.8-flash",
-#     system_instruction= FEEDBACK_PROMPT
-#     ,input=exerciseInfo.model_dump_json()
-# )   
-#     print("called AI")
-    jsonString = exerciseInfo.model_dump_json()
-    ans = "dont worry we got" + jsonString
-    return {"feedback": ans}
-
-@app.get("/ai_test")
-def ai_test():
-    start = time.perf_counter()
-    print("starting ai_test")
     try:
-        interaction = client.interactions.create(
+        AICall = client.interactions.create(
             model="gemini-3.1-flash-lite",
-            input="What is 2+2?",
-        )
-        result = {
-            "seconds": round(time.perf_counter() - start, 1),
-            "answer": interaction.output_text,
-        }
+            system_instruction= FEEDBACK_PROMPT,
+            input=exerciseInfo.model_dump_json()
+        )   
     except Exception as e:
-        result = {
-            "seconds": round(time.perf_counter() - start, 1),
-            "error": f"{type(e).__name__}: {e}",
-        }
-    print(f"finished ai_test in {result['seconds']}s")
-    return result
+        raise HTTPException(status_code=503, detail=f"AI call failed: {e}")
+    
+    return {"feedback": AICall.output_text}

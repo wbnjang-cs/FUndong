@@ -1,5 +1,3 @@
-import { BicepCurl } from "./exercises/BicepCurl";
-
 export const config = {
     Global: {
      model: "full",
@@ -30,7 +28,8 @@ export const config = {
           repUpper: 160,
           repLower: 100,
           elbowBend: 140,
-          desync: 30
+          desync: 30,
+          warnCoolDown: 1000
       }
 };
 

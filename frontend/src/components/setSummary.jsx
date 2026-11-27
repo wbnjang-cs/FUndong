@@ -10,12 +10,12 @@ export default function SetSummary({ info, onReturn }) {
     try {
       setFeedback(await getFeedback(info));
     } catch (err) {
+      console.error(err);
       setFeedback("Couldn't get feedback right now, try again in a moment.");
     } finally {
       setLoading(false);
     }
 
-    console.log(info)
   }
   return (
     <div className="popup">
