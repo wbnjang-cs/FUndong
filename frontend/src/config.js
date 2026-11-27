@@ -7,13 +7,14 @@ export const config = {
      confidenceMid: 0.4,
      inputType: { model: { type: "select", options: ["lite", "full", "heavy"], restartNeeded: true } },
     }
-    ,"Bicep Curl" : {repUpper: 55
-            ,repLower:110
-            ,warnUpper: 30
-            ,warnLower: 165
-            ,warnDesync: 30
-            ,warnCoolDown: 1000
-            ,}
+    ,"Bicep Curl" : {
+        repUpper: 55
+        ,repLower:110
+        ,warnUpper: 30
+        ,warnLower: 165
+        ,warnDesync: 30
+        ,warnCoolDown: 1000
+        ,}
     ,"Single Arm Curl" : {
         repUpper: 55
         ,repLower:110
@@ -24,6 +25,12 @@ export const config = {
         squatAngle : 75,
         riseAngle : 130,
         startAngle : 110
+      }
+      ,"Seated Reverse Fly" : {
+          repUpper: 160,
+          repLower: 100,
+          elbowBend: 140,
+          desync: 30
       }
 };
 

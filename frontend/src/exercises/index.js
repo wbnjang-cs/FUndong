@@ -3,11 +3,13 @@
 import { BicepCurl } from "./BicepCurl";
 import { SingleArmCurl } from "./SingleCurl";
 import { Squat } from "./Squat";
+import { SeatedReverseFly } from "./SeatedReverseFly";
 
 export const exercises = {
   "Bicep Curl": BicepCurl,
   "Single Arm Curl": SingleArmCurl,
-  "Squat" : Squat
+  "Squat" : Squat,
+  "Seated Reverse Fly" : SeatedReverseFly
 };
 
 import { LM } from "../constants";
