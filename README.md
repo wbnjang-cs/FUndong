@@ -4,8 +4,6 @@ FUndong (fun + 운동, Korean for "exercise") is a web app that watches you work
 
 ![FUndong demo](docs/fundong-demo.gif)
 
-[Watch the full demo video](ADD_VIDEO_LINK_HERE)
-
 ## Features
 
 * Live pose tracking in the browser with MediaPipe, with joint dots and angle arcs drawn over the video
