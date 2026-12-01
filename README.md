@@ -2,7 +2,7 @@
 
 FUndong (fun + 운동, Korean for "exercise") is a web app that watches you work out through your webcam, counts your reps and sets, warns you about bad form as it happens, and then asks an AI coach for feedback on your session.
 
-![FUndong demo](docs/demo.gif)
+![FUndong demo](docs/fundong-demo.gif)
 
 [Watch the full demo video](ADD_VIDEO_LINK_HERE)
 
